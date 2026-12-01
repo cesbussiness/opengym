@@ -27,12 +27,23 @@ desplegando desde el repositorio (pasos siguientes); pegado suelto falla con
 4. **Environment Variables**: `RP_ID=gym.cidtienda.com` y `ORIGIN=https://gym.cidtienda.com`
    ya vienen por defecto en el compose; solo hay que tocarlas si cambias de dominio.
 
-   Opcionales: `RP_NAME`, `FIRST_USER_ADMIN` (por defecto `1`), `INVITE_ONLY`, `PASSWORD_LOGIN`,
+   Opcionales: `RP_NAME`, `FIRST_USER_ADMIN` (por defecto `1`), `PASSWORD_LOGIN`,
    `ADMIN_UIDS`, `MEDIA_VIDEO_MAX_MB`, `VAPID_SUBJECT`.
    La lista completa y su explicación está en `.env.example`.
 5. En el DNS de `cidtienda.com`, crea un registro **A** `gym` → IP del servidor de Coolify (si usas Cloudflare, en modo *DNS only* hasta que Coolify emita el certificado) y pulsa **Deploy**.
 6. Abre `https://gym.cidtienda.com` y **crea tu perfil enseguida**: con `FIRST_USER_ADMIN=1` el
    primer perfil creado será el administrador.
+
+## Registro solo con invitación
+
+El compose trae `INVITE_ONLY=1`: para crear un perfil hace falta un código de invitación del panel de
+administración. **En una instalación vacía nadie puede registrarse**, así que la primera vez:
+
+1. En Coolify, pon la variable `INVITE_ONLY=0` y despliega.
+2. Crea tu perfil (será el administrador).
+3. Borra la variable `INVITE_ONLY` (vuelve al `1` del compose) y redespliega.
+
+Después genera los códigos en **Ajustes → Cuenta → Panel de administración**.
 
 ## Idioma
 

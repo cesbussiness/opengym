@@ -34,7 +34,7 @@ services:
       # The first profile created becomes admin. Register yours before sharing the URL.
       - FIRST_USER_ADMIN=${FIRST_USER_ADMIN:-1}
       - ADMIN_UIDS=${ADMIN_UIDS:-}
-      - INVITE_ONLY=${INVITE_ONLY:-0}
+      - INVITE_ONLY=${INVITE_ONLY:-1}
       - PASSWORD_LOGIN=${PASSWORD_LOGIN:-0}
       - DEFAULT_LANG=${DEFAULT_LANG:-es}
       - SESSION_DAYS=${SESSION_DAYS:-}
