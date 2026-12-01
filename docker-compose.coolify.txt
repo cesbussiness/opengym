@@ -39,7 +39,7 @@ services:
       - ADMIN_UIDS=${ADMIN_UIDS:-}
       - INVITE_ONLY=${INVITE_ONLY:-0}
       - PASSWORD_LOGIN=${PASSWORD_LOGIN:-0}
-      - DEFAULT_LANG=${DEFAULT_LANG:-}
+      - DEFAULT_LANG=${DEFAULT_LANG:-es}
       - SESSION_DAYS=${SESSION_DAYS:-}
       # Disk budget ~1 GB: media per profile, video size and the audit log are kept small.
       - MEDIA_QUOTA_MB=${MEDIA_QUOTA_MB:-150}

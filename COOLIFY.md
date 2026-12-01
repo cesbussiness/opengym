@@ -18,11 +18,17 @@ Este repo es un clon de [DuarteSantos8/openGym](https://github.com/DuarteSantos8
    ya vienen por defecto en el compose; solo hay que tocarlas si cambias de dominio.
 
    Opcionales: `RP_NAME`, `FIRST_USER_ADMIN` (por defecto `1`), `INVITE_ONLY`, `PASSWORD_LOGIN`,
-   `DEFAULT_LANG` (p. ej. `es`), `ADMIN_UIDS`, `MEDIA_VIDEO_MAX_MB`, `VAPID_SUBJECT`.
+   `ADMIN_UIDS`, `MEDIA_VIDEO_MAX_MB`, `VAPID_SUBJECT`.
    La lista completa y su explicación está en `.env.example`.
 5. En el DNS de `cidenlinea.com`, crea un registro **A** `gym` → IP del servidor de Coolify (si usas Cloudflare, en modo *DNS only* hasta que Coolify emita el certificado) y pulsa **Deploy**.
 6. Abre `https://gym.cidenlinea.com` y **crea tu perfil enseguida**: con `FIRST_USER_ADMIN=1` el
    primer perfil creado será el administrador.
+
+## Idioma
+
+La app arranca en **español** (`DEFAULT_LANG=es`): pantallas de acceso, perfiles nuevos y los
+nombres e instrucciones de los ejercicios. Cada usuario puede cambiarlo en
+**Ajustes → Unidades e idioma → Idioma**. Los perfiles que ya hubieran elegido otro idioma lo conservan.
 
 ## Recursos
 
