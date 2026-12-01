@@ -21,17 +21,17 @@ desplegando desde el repositorio (pasos siguientes); pegado suelto falla con
 2. **Build Pack:** `Docker Compose`.
    **Docker Compose Location:** `/docker-compose.coolify.yml`.
 3. En el servicio **web**, en *Domains*, pon tu dominio **con el puerto 80**:
-   `https://gym.cidenlinea.com:80`
+   `https://gym.cidtienda.com:80`
    (el `:80` indica a Coolify el puerto interno del contenedor; la URL pública sigue siendo HTTPS).
    El servicio **api** no necesita dominio.
-4. **Environment Variables**: `RP_ID=gym.cidenlinea.com` y `ORIGIN=https://gym.cidenlinea.com`
+4. **Environment Variables**: `RP_ID=gym.cidtienda.com` y `ORIGIN=https://gym.cidtienda.com`
    ya vienen por defecto en el compose; solo hay que tocarlas si cambias de dominio.
 
    Opcionales: `RP_NAME`, `FIRST_USER_ADMIN` (por defecto `1`), `INVITE_ONLY`, `PASSWORD_LOGIN`,
    `ADMIN_UIDS`, `MEDIA_VIDEO_MAX_MB`, `VAPID_SUBJECT`.
    La lista completa y su explicación está en `.env.example`.
-5. En el DNS de `cidenlinea.com`, crea un registro **A** `gym` → IP del servidor de Coolify (si usas Cloudflare, en modo *DNS only* hasta que Coolify emita el certificado) y pulsa **Deploy**.
-6. Abre `https://gym.cidenlinea.com` y **crea tu perfil enseguida**: con `FIRST_USER_ADMIN=1` el
+5. En el DNS de `cidtienda.com`, crea un registro **A** `gym` → IP del servidor de Coolify (si usas Cloudflare, en modo *DNS only* hasta que Coolify emita el certificado) y pulsa **Deploy**.
+6. Abre `https://gym.cidtienda.com` y **crea tu perfil enseguida**: con `FIRST_USER_ADMIN=1` el
    primer perfil creado será el administrador.
 
 ## Idioma
