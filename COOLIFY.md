@@ -28,6 +28,16 @@ Este repo es un clon de [DuarteSantos8/openGym](https://github.com/DuarteSantos8
 6. Abre `https://gym.tudominio.com` y **crea tu perfil enseguida**: con `FIRST_USER_ADMIN=1` el
    primer perfil creado será el administrador.
 
+## Recursos
+
+- **CPU / RAM**: 1 CPU y 512 MB en total, repartidos así: `api` 0,75 CPU / 384 MB y `web` 0,25 CPU / 128 MB (sin swap).
+  Se definen en `docker-compose.coolify.yml` (`cpus`, `mem_limit`); para cambiarlos, edita ese archivo.
+- **Disco (~1 GB)**: Docker no puede limitar el tamaño de un volumen en un servidor normal, así que el uso
+  se acota con los límites de la propia app: `MEDIA_QUOTA_MB=150` (fotos/vídeos por perfil),
+  `MEDIA_VIDEO_MAX_MB=50`, `AUDIT_MAX=2000` y logs de 30 MB como máximo por contenedor.
+  Con 5 perfiles usando toda su cuota multimedia serían ~750 MB; si vas a tener más usuarios, baja
+  `MEDIA_QUOTA_MB` (o `MEDIA_UPLOADS=0` para desactivar las subidas).
+
 ## Notas
 
 - **Passkeys** solo funcionan por HTTPS y ligadas al dominio exacto: si `RP_ID`/`ORIGIN` no

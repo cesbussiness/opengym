@@ -5,6 +5,10 @@
 #   1. On the `web` service, set the domain to https://gym.example.com:80
 #      (the ":80" tells Coolify's proxy which container port to route to).
 #   2. In Environment Variables, set RP_ID and ORIGIN to match that domain (see COOLIFY.md).
+#
+# Resources: 1 CPU and 512 MB RAM in total (api 0.75 CPU / 384 MB, web 0.25 CPU / 128 MB).
+# Disk (~1 GB): Docker cannot hard-cap a named volume on a standard host, so usage is bounded
+# by the app's own limits below (media quota per profile, smaller videos) and capped log files.
 # No host ports are published: Coolify's proxy (Traefik/Caddy) handles HTTPS.
 
 services:
@@ -13,6 +17,14 @@ services:
       context: ./api
       target: ${API_TARGET:-default}
     restart: unless-stopped
+    cpus: 0.75
+    mem_limit: 384m
+    memswap_limit: 384m
+    logging: &logging
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     environment:
       # Passkeys are bound to the exact hostname and need HTTPS. Required.
       - RP_ID=${RP_ID:?Set RP_ID to your domain, e.g. gym.example.com}
@@ -29,7 +41,10 @@ services:
       - PASSWORD_LOGIN=${PASSWORD_LOGIN:-0}
       - DEFAULT_LANG=${DEFAULT_LANG:-}
       - SESSION_DAYS=${SESSION_DAYS:-}
-      - MEDIA_VIDEO_MAX_MB=${MEDIA_VIDEO_MAX_MB:-100}
+      # Disk budget ~1 GB: media per profile, video size and the audit log are kept small.
+      - MEDIA_QUOTA_MB=${MEDIA_QUOTA_MB:-150}
+      - MEDIA_VIDEO_MAX_MB=${MEDIA_VIDEO_MAX_MB:-50}
+      - AUDIT_MAX=${AUDIT_MAX:-2000}
       - VAPID_SUBJECT=${VAPID_SUBJECT:-}
     volumes:
       # Users, passkeys, per-user state, session secret and uploads. BACK THIS UP.
@@ -47,6 +62,10 @@ services:
       context: .
       dockerfile: web/Dockerfile
     restart: unless-stopped
+    cpus: 0.25
+    mem_limit: 128m
+    memswap_limit: 128m
+    logging: *logging
     depends_on:
       api:
         condition: service_healthy
@@ -60,7 +79,7 @@ services:
       - RESOLVER=127.0.0.11
       - CF_CONNECTING_IP=${CF_CONNECTING_IP:-}
       - BASE_PATH=${BASE_PATH:-}
-      - MEDIA_UPLOAD_MAX=${MEDIA_UPLOAD_MAX:-112m}
+      - MEDIA_UPLOAD_MAX=${MEDIA_UPLOAD_MAX:-60m}
       - MCP_BACKEND=mcp
       - MCP_PORT=3100
     healthcheck:
