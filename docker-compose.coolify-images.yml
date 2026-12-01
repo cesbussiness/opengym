@@ -1,0 +1,89 @@
+# openGym v1.4.5 on Coolify, using the prebuilt images (no source code needed).
+#
+# In Coolify: New Resource → Docker Compose Empty → paste this file. Then:
+#   1. On the `web` service, set the domain to https://gym.cidenlinea.com:80
+#      (the ":80" tells Coolify's proxy which container port to route to).
+#   2. RP_ID / ORIGIN default to gym.cidenlinea.com; override them in Coolify only for another domain.
+#
+# Resources: 1 CPU and 512 MB RAM in total (api 0.75 CPU / 384 MB, web 0.25 CPU / 128 MB).
+# Disk (~1 GB): Docker cannot hard-cap a named volume on a standard host, so usage is bounded
+# by the app's own limits below (media quota per profile, smaller videos) and capped log files.
+# No host ports are published: Coolify's proxy (Traefik/Caddy) handles HTTPS.
+
+services:
+  api:
+    image: ghcr.io/duartesantos8/opengym-api:1.4.5
+    restart: unless-stopped
+    cpus: 0.75
+    mem_limit: 384m
+    memswap_limit: 384m
+    logging: &logging
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    environment:
+      # Passkeys are bound to the exact hostname and need HTTPS. Required.
+      - RP_ID=${RP_ID:-gym.cidenlinea.com}
+      - ORIGIN=${ORIGIN:-https://gym.cidenlinea.com}
+      - RP_NAME=${RP_NAME:-openGym}
+      - PORT=3000
+      - DATA_DIR=/data
+      # The api is only reachable through the web container, which rewrites the forwarding headers.
+      - TRUST_PROXY=${TRUST_PROXY:-1}
+      # The first profile created becomes admin. Register yours before sharing the URL.
+      - FIRST_USER_ADMIN=${FIRST_USER_ADMIN:-1}
+      - ADMIN_UIDS=${ADMIN_UIDS:-}
+      - INVITE_ONLY=${INVITE_ONLY:-0}
+      - PASSWORD_LOGIN=${PASSWORD_LOGIN:-0}
+      - DEFAULT_LANG=${DEFAULT_LANG:-es}
+      - SESSION_DAYS=${SESSION_DAYS:-}
+      # Disk budget ~1 GB: media per profile, video size and the audit log are kept small.
+      - MEDIA_QUOTA_MB=${MEDIA_QUOTA_MB:-150}
+      - MEDIA_VIDEO_MAX_MB=${MEDIA_VIDEO_MAX_MB:-50}
+      - AUDIT_MAX=${AUDIT_MAX:-2000}
+      - VAPID_SUBJECT=${VAPID_SUBJECT:-}
+    volumes:
+      # Users, passkeys, per-user state, session secret and uploads. BACK THIS UP.
+      - opengym-data:/data
+      - opengym-coach-auth:/coach-auth
+    healthcheck:
+      test: ["CMD-SHELL", "wget --spider -q http://127.0.0.1:3000/api/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+  web:
+    image: ghcr.io/duartesantos8/opengym-web:1.4.5
+    restart: unless-stopped
+    cpus: 0.25
+    mem_limit: 128m
+    memswap_limit: 128m
+    logging: *logging
+    depends_on:
+      api:
+        condition: service_healthy
+    # No `ports:` — Coolify routes the domain to container port 80.
+    expose:
+      - "80"
+    environment:
+      - NGINX_PORT=80
+      - BACKEND=api
+      - PORT=3000
+      - RESOLVER=127.0.0.11
+      - CF_CONNECTING_IP=${CF_CONNECTING_IP:-}
+      - BASE_PATH=${BASE_PATH:-}
+      - MEDIA_UPLOAD_MAX=${MEDIA_UPLOAD_MAX:-60m}
+      - MCP_BACKEND=mcp
+      - MCP_PORT=3100
+    healthcheck:
+      test: ["CMD-SHELL", "wget --spider -q http://127.0.0.1:80/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+volumes:
+  opengym-data:
+  opengym-coach-auth:

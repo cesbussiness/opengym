@@ -3,7 +3,17 @@
 Este repo es un clon de [DuarteSantos8/openGym](https://github.com/DuarteSantos8/openGym) en el tag
 `v1.4.5` (licencia AGPL-3.0), con un `docker-compose.coolify.yml` añadido para Coolify.
 
-## Pasos
+## Opción rápida: pegar el compose (sin código fuente)
+
+Usa `docker-compose.coolify-images.yml` (o `docker-compose.coolify.txt`, que es lo mismo):
+**+ New → Docker Compose Empty**, pega el contenido, pon el dominio del servicio **web** como en
+el paso 3 de abajo y despliega. Usa las imágenes publicadas `ghcr.io/duartesantos8/opengym-*:1.4.5`.
+
+`docker-compose.coolify.yml` en cambio **construye desde el código**, así que solo funciona
+desplegando desde el repositorio (pasos siguientes); pegado suelto falla con
+`lstat .../web: no such file or directory`.
+
+## Pasos (desde el repositorio)
 
 1. **Coolify → Projects → (tu proyecto) → + New → Private Repository (GitHub App)**
    (o *Public Repository* si el repo es público) y elige `cesbussiness/opengym`, rama `main`

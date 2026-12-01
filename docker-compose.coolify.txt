@@ -1,7 +1,6 @@
-# openGym v1.4.5 on Coolify (Docker Compose build pack).
+# openGym v1.4.5 on Coolify, using the prebuilt images (no source code needed).
 #
-# In Coolify: New Resource → Docker Compose → this repository, branch of your choice,
-# "Docker Compose Location" = /docker-compose.coolify.yml. Then:
+# In Coolify: New Resource → Docker Compose Empty → paste this file. Then:
 #   1. On the `web` service, set the domain to https://gym.cidenlinea.com:80
 #      (the ":80" tells Coolify's proxy which container port to route to).
 #   2. RP_ID / ORIGIN default to gym.cidenlinea.com; override them in Coolify only for another domain.
@@ -13,9 +12,7 @@
 
 services:
   api:
-    build:
-      context: ./api
-      target: ${API_TARGET:-default}
+    image: ghcr.io/duartesantos8/opengym-api:1.4.5
     restart: unless-stopped
     cpus: 0.75
     mem_limit: 384m
@@ -58,9 +55,7 @@ services:
       retries: 3
 
   web:
-    build:
-      context: .
-      dockerfile: web/Dockerfile
+    image: ghcr.io/duartesantos8/opengym-web:1.4.5
     restart: unless-stopped
     cpus: 0.25
     mem_limit: 128m
