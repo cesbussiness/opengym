@@ -11,21 +11,17 @@ Este repo es un clon de [DuarteSantos8/openGym](https://github.com/DuarteSantos8
 2. **Build Pack:** `Docker Compose`.
    **Docker Compose Location:** `/docker-compose.coolify.yml`.
 3. En el servicio **web**, en *Domains*, pon tu dominio **con el puerto 80**:
-   `https://gym.tudominio.com:80`
+   `https://gym.cidenlinea.com:80`
    (el `:80` indica a Coolify el puerto interno del contenedor; la URL pública sigue siendo HTTPS).
    El servicio **api** no necesita dominio.
-4. **Environment Variables** (obligatorias):
-
-   | Variable | Valor |
-   |---|---|
-   | `RP_ID` | `gym.tudominio.com` (solo el host, sin `https://`) |
-   | `ORIGIN` | `https://gym.tudominio.com` (sin barra final) |
+4. **Environment Variables**: `RP_ID=gym.cidenlinea.com` y `ORIGIN=https://gym.cidenlinea.com`
+   ya vienen por defecto en el compose; solo hay que tocarlas si cambias de dominio.
 
    Opcionales: `RP_NAME`, `FIRST_USER_ADMIN` (por defecto `1`), `INVITE_ONLY`, `PASSWORD_LOGIN`,
    `DEFAULT_LANG` (p. ej. `es`), `ADMIN_UIDS`, `MEDIA_VIDEO_MAX_MB`, `VAPID_SUBJECT`.
    La lista completa y su explicación está en `.env.example`.
-5. Apunta el DNS del dominio (registro A) a la IP del servidor de Coolify y pulsa **Deploy**.
-6. Abre `https://gym.tudominio.com` y **crea tu perfil enseguida**: con `FIRST_USER_ADMIN=1` el
+5. En el DNS de `cidenlinea.com`, crea un registro **A** `gym` → IP del servidor de Coolify (si usas Cloudflare, en modo *DNS only* hasta que Coolify emita el certificado) y pulsa **Deploy**.
+6. Abre `https://gym.cidenlinea.com` y **crea tu perfil enseguida**: con `FIRST_USER_ADMIN=1` el
    primer perfil creado será el administrador.
 
 ## Recursos
